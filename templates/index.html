@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Ice Breaker</title>
+        <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chgibb/css-spinners@2.2.1/css/spinner/three-quarters.min.css">
+        <style>
+            :root {
+                color-scheme: light dark;
+                --card-bg: rgba(255, 255, 255, 0.85);
+                --card-border: rgba(255, 255, 255, 0.2);
+                --accent: #7b5cfb;
+                --accent-dark: #5427f5;
+            }
+            body {
+                min-height: 100vh;
+                margin: 0;
+                background: radial-gradient(circle at top, #1a1c2b, #0c0d17);
+                font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                color: #f8f8ff;
+                display: flex;
+                flex-direction: column;
+            }
+            header {
+                padding: 3rem 1rem 1rem;
+                text-align: center;
+            }
+            h1 {
+                margin-bottom: 0.5rem;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+            }
+            p.subtitle {
+                margin: 0 auto 2rem;
+                max-width: 540px;
+                color: rgba(255, 255, 255, 0.8);
+            }
+            form {
+                margin: 0 auto;
+                max-width: 460px;
+                background: var(--card-bg);
+                backdrop-filter: blur(10px);
+                padding: 1.5rem;
+                border-radius: 1rem;
+                border: 1px solid var(--card-border);
+                color: #0d0f1f;
+                box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35);
+            }
+            form input[type="text"] {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                border-radius: 0.7rem;
+                border: 1px solid rgba(13, 15, 31, 0.2);
+                font-size: 1rem;
+                margin-bottom: 0.75rem;
+            }
+            form button {
+                width: 100%;
+                padding: 0.85rem;
+                border-radius: 0.7rem;
+                border: none;
+                background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+                color: white;
+                font-weight: 600;
+                font-size: 1rem;
+                cursor: pointer;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            form button:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 12px 25px rgba(123, 92, 251, 0.4);
+            }
+            #spinner {
+                display: none;
+                text-align: center;
+                margin: 2rem auto;
+            }
+            main#result {
+                display: none;
+                width: min(1200px, 90%);
+                margin: 2rem auto 4rem;
+            }
+            .result-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 1.5rem;
+            }
+            .result-card {
+                background: var(--card-bg);
+                border-radius: 1rem;
+                padding: 1.25rem;
+                border: 1px solid var(--card-border);
+                color: #0d0f1f;
+                box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+            }
+            .result-card h2 {
+                margin-top: 0;
+                font-size: 1.1rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: #6a6c92;
+            }
+            .result-card ul {
+                padding-left: 1.1rem;
+            }
+            .profile-card {
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+            #profile-link img {
+                width: 220px;
+                height: 220px;
+                border-radius: 50%;
+                border: 4px solid rgba(255, 255, 255, 0.4);
+                object-fit: cover;
+                box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+            }
+            .profile-links a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.6rem 1.1rem;
+                border-radius: 0.7rem;
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                color: white;
+                text-decoration: none;
+                font-weight: 600;
+                transition: background 0.2s ease, color 0.2s ease;
+                margin: 0.25rem;
+            }
+            .profile-links a:hover {
+                background: rgba(255, 255, 255, 0.15);
+            }
+            @media (max-width: 600px) {
+                form {
+                    padding: 1.2rem;
+                }
+                #profile-link img {
+                    width: 160px;
+                    height: 160px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Candidate Insight AI</h1>
+            <p class="subtitle">
+                Generate thoughtful ice breakers, interests, and summaries from a LinkedIn profile in seconds.
+            </p>
+            <form id="name-form">
+                <input type="text" name="name" placeholder="Enter a LinkedIn name or profile URL" required>
+                <button id="magic-button" type="submit">Do Your Magic ✨</button>
+            </form>
+        </header>
+        <div id="spinner">
+            <span class="three-quarters-loader" style="width: 90px; height: 90px; border-radius: 50%; border-width: 10px;"></span>
+            <p>Gathering insights...</p>
+        </div>
+        <main id="result">
+            <div class="profile-card">
+                <a id="profile-link" href="#" target="_blank" rel="noopener noreferrer" style="display: none">
+                    <img id="profile-pic" src="" alt="Profile Picture">
+                </a>
+                <div class="profile-links">
+                    <a id="profile-link-text" href="#" target="_blank" rel="noopener noreferrer" style="display: none">
+                        View LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+            <div class="result-grid">
+                <section class="result-card">
+                    <h2>Summary</h2>
+                    <p id="summary"></p>
+                </section>
+                <section class="result-card">
+                    <h2>Interesting Facts</h2>
+                    <div id="facts"></div>
+                </section>
+                <section class="result-card">
+                    <h2>Ice Breakers</h2>
+                    <div id="ice-breakers"></div>
+                </section>
+                <section class="result-card">
+                    <h2>Topics of Interest</h2>
+                    <div id="topics-of-interest"></div>
+                </section>
+            </div>
+        </main>
+
+        <script>
+            const form = document.getElementById("name-form");
+            const spinner = document.getElementById("spinner");
+            const result = document.getElementById("result");
+
+            form.addEventListener("submit", (ev) => {
+                ev.preventDefault();
+
+                result.style.display = "none";
+                spinner.style.display = "block";
+
+                const formData = new FormData(form);
+
+                fetch("/process", {method: "POST", body: formData})
+                    .then(response => {
+                        if (response.ok) return response.json();
+                        return response.json().then(err => Promise.reject(err));
+                    })
+                    .then(data => {
+                        if (data.error) {
+                            throw new Error(data.error);
+                        }
+                        const profilePic = document.getElementById("profile-pic");
+                        const profileLink = document.getElementById("profile-link");
+                        const profileLinkText = document.getElementById("profile-link-text");
+
+                        profilePic.src = data.picture_url || "";
+
+                        if (data.profile_url) {
+                            profileLink.href = data.profile_url;
+                            profileLink.style.display = "inline-block";
+                            profileLinkText.href = data.profile_url;
+                            profileLinkText.style.display = "inline";
+                        } else {
+                            profileLink.removeAttribute("href");
+                            profileLink.style.display = "none";
+                            profileLinkText.removeAttribute("href");
+                            profileLinkText.style.display = "none";
+                        }
+                        document.getElementById("summary").textContent = data.summary_and_facts.summary;
+                        createHtmlList(document.getElementById("facts"), data.summary_and_facts.facts);
+                        createHtmlList(document.getElementById("ice-breakers"), data.ice_breakers.ice_breakers);
+                        createHtmlList(document.getElementById("topics-of-interest"), data.interests.topics_of_interest);
+
+                        spinner.style.display = "none";
+                        result.style.display = "block";
+                    })
+                    .catch(error => {
+                        spinner.style.display = "none";
+                        alert("Error: " + error.message + "\n\nCheck the browser console (F12) for more details.");
+                        console.error("Error:", error);
+                    })
+            });
+
+            function createHtmlList(element, items)
+            {
+                const ul = document.createElement("ul");
+
+                items.forEach(item => {
+                    const li = document.createElement("li");
+                    li.textContent = item;
+                    ul.appendChild(li);
+                })
+
+                element.innerHTML = "";
+                element.appendChild(ul);
+            }
+        </script>
+    </body>
+</html>

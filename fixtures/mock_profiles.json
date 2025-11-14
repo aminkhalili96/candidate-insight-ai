@@ -1,0 +1,134 @@
+{
+  "eden marco": {
+    "fullName": "Eden Marco",
+    "headline": "LLMs @ Google Cloud | Best-selling Udemy Instructor | Backend & GenAI | Opinions stated here are my own, not those of my company",
+    "location": "United States of America",
+    "photoUrl": "https://media.licdn.com/dms/image/v2/C4D03AQGlv35ItbkHBw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1610187870291?e=2147483647&v=beta&t=qwPiKtLvDo-o-i2DRlo9khmiVlCz-mz18GsfBrsLzOw",
+    "profileUrl": "https://www.linkedin.com/in/eden-marco/",
+    "positions": [
+      {
+        "title": "LLM Specialist, Customer Engineering",
+        "companyName": "Google",
+        "company": {
+          "name": "Google"
+        },
+        "start": "July 2023"
+      },
+      {
+        "title": "Independent Udemy Instructor",
+        "companyName": "Udemy",
+        "start": "February 2017"
+      }
+    ],
+    "education": [],
+    "skills": [
+      "Large language models",
+      "Customer engineering",
+      "Udemy instruction",
+      "Backend engineering"
+    ],
+    "summary": "Eden Marco helps Google Cloud customers productionize LLM workloads while teaching 100K+ Udemy students how to build with GenAI.",
+    "facts": [
+      "Guides enterprise teams as an LLM Specialist inside Google Cloud's customer engineering org.",
+      "Built Udemy best sellers with 100K+ students and a 4.7★ rating.",
+      "Previously scaled cloud security products at Orca Security and mentored backend developers."
+    ],
+    "topics_of_interest": [
+      "LLM application patterns",
+      "Enterprise GenAI adoption",
+      "Developer education"
+    ],
+    "ice_breakers": [
+      "Ask Eden which LLM customer story surprised him at Google Cloud this quarter.",
+      "Swap notes on the most creative GenAI course project his Udemy students have shipped."
+    ]
+  },
+  "bill gates": {
+    "fullName": "Bill Gates",
+    "headline": "Co-chair of the Bill & Melinda Gates Foundation",
+    "location": "Seattle, Washington",
+    "photoUrl": "https://media.licdn.com/dms/image/v2/D5603AQF-RYZP55jmXA/profile-displayphoto-shrink_200_200/B56ZRi8g.aGsAY-/0/1736826818802?e=2147483647&v=beta&t=bKWfN6UwwtiCqFWsG7rBELbd48qJOAMLdxhBzzkJV0k",
+    "profileUrl": "https://www.linkedin.com/in/williamhgates/",
+    "positions": [
+      {
+        "title": "Co-chair",
+        "companyName": "Bill & Melinda Gates Foundation",
+        "company": {
+          "name": "Bill & Melinda Gates Foundation"
+        }
+      },
+      {
+        "title": "Founder",
+        "companyName": "Microsoft"
+      }
+    ],
+    "education": [
+      {
+        "school": "Harvard University"
+      }
+    ],
+    "skills": [
+      "Philanthropy",
+      "Technology strategy",
+      "Global health",
+      "Climate innovation"
+    ],
+    "summary": "Bill Gates co-chairs the Bill & Melinda Gates Foundation, channeling Microsoft-scale thinking into philanthropy, climate innovation, and global health.",
+    "facts": [
+      "Co-founded Microsoft and now invests heavily in AI safety and productivity research.",
+      "Backs breakthrough climate-tech ventures through Breakthrough Energy.",
+      "Publishes an annual reading list to spotlight ideas shaping the future."
+    ],
+    "topics_of_interest": [
+      "Global health",
+      "AI for productivity",
+      "Climate innovation"
+    ],
+    "ice_breakers": [
+      "Ask Bill which climate-tech breakthrough he’s most excited to fund next.",
+      "Swap favorite books from his latest reading list."
+    ]
+  },
+  "default": {
+    "fullName": "Jordan Rivera",
+    "headline": "Product-led growth strategist",
+    "location": "San Francisco Bay Area",
+    "photoUrl": "https://placehold.co/300x300?text=Jordan+Rivera",
+    "profileUrl": "https://www.linkedin.com/in/jordan-rivera/",
+    "positions": [
+      {
+        "title": "Director of Product",
+        "companyName": "Acme AI",
+        "company": {
+          "name": "Acme AI"
+        }
+      }
+    ],
+    "skills": [
+      "AI strategy",
+      "Product analytics",
+      "Customer research",
+      "Storytelling"
+    ],
+    "education": [
+      {
+        "school": "MIT Sloan School of Management"
+      }
+    ],
+    "summary": "Jordan Rivera directs product at Acme AI, blending product-led growth motion with hands-on experimentation.",
+    "facts": [
+      "Scaled Acme AI’s PLG revenue engine across three new geographies.",
+      "Previously launched customer research pods for two YC-backed startups.",
+      "Volunteers as a mentor for First Round Fast Track founders."
+    ],
+    "topics_of_interest": [
+      "Product-led growth",
+      "Customer research",
+      "Story-driven positioning"
+    ],
+    "ice_breakers": [
+      "Ask Jordan about the boldest experiment in Acme AI’s PLG pipeline.",
+      "Trade notes on customer research rituals that actually stick."
+    ]
+  }
+}

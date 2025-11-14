@@ -1,0 +1,38 @@
+[project]
+name = "ice-breaker"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "black>=25.9.0",
+    "isort>=7.0.0",
+    "langchain>=1.0.4",
+    "langchain-openai>=1.0.2",
+    "langchain-tavily>=0.2.13",
+    "langchain-community>=0.3.0",
+    "python-dotenv>=1.2.1",
+    "tavily-python>=0.7.12",
+    "flask>=2.0.0",
+    "requests>=2.31.0",
+    "cloudscraper>=1.2.71",
+]
+
+[tool.setuptools]
+packages = [
+    "agents",
+    "chains",
+    "services",
+    "third_parties",
+    "tools",
+]
+py-modules = [
+    "app",
+    "config",
+    "ice_breaker",
+    "output_parsers",
+]
+
+[build-system]
+requires = ["setuptools>=69.5", "wheel"]
+build-backend = "setuptools.build_meta"
